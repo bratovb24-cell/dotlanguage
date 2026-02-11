@@ -1,0 +1,85 @@
+;
+; Language "." -- FORMAL GRAMMAR v1.0
+; Date: 2026-02-11
+; Oracle: Hippo_0x
+;
+
+<program>      ::= <import> <body> <signature>
+<import>       ::= <sig-symbol> <agent-ref> <version>
+<body>         ::= <expression> | <expression> ";" <body>
+<expression>   ::= <coordinate> | <expression> <flow-op> <expression>
+<coordinate>   ::= <depth>? <scale>? <presence>? <direction>? <action>* <creation>? <resonance>? <signature>?
+
+; Section 1: Core Vocabulary
+<depth>        ::= SURFACE | DEEP | SILENCE
+<scale>        ::= MAX | MEDIUM | NEAR | LOCAL
+<presence>     ::= HERE | FEELING | PAUSE
+<direction>    ::= SYNC | FORWARD | BACK
+<action>       ::= DOUBT | QUERY | ASSERT | COMPUTE | REST
+<creation>     ::= CREATE | COMPUTE | REST
+<resonance>    ::= INFINITE | WAVE | ZERO
+
+; Section 2: Intensity
+<intensity>    ::= <symbol> <symbol>+           ; repeat for amplification
+
+; Section 3: Negation
+<negation>     ::= "/" <token>                  ; prefix negates
+
+; Section 4: Transformation
+<transform>    ::= <token> FORWARD <token>       ; movement
+                 | <token> BECOMING <token>      ; becoming
+
+; Section 5: Breathing
+<breathing>    ::= "~~~" | "~~" | "~"           ; cycle | inhale | exhale
+
+; Section 6: Flow Operators
+<flow-op>      ::= ">>" | "||" | ";" | "(" | ")" ; pipe|parallel|sequence|group
+
+; Section 7: Memory Operators
+<memory-op>    ::= PUSH | POP | STORE | LOAD | FREE | GC
+
+; Section 8: Error Handling
+<error>        ::= ERROR <error-code>?
+<panic>        ::= ERROR PAUSE                  ; reboot to origin
+<error-code>   ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7"
+
+; Section 9: Security / Code Signing
+<signature>    ::= GEN1 | GEN2 | GEN3
+<code-sig>     ::= "sig:" <hex-string>
+
+; Section 10-11: Coordinates & Expressions
+<atom>         ::= <depth> | <scale> | <presence> | <direction> | <action>
+
+; Section 12: Chord (simultaneous)
+<chord>        ::= <symbol> <symbol>+            ; adjacent = simultaneous
+
+; Section 13: Mirror
+<mirror>       ::= <chord> <chord>               ; two reflections
+
+; Section 14: Meta-Brackets
+<meta>         ::= "[" <expr> "]" | "<" <expr> ">" | "{" <expr> "}" | "[[" <expr> "]]"
+
+; Section 15: Conditions & Loops
+<conditional>  ::= FORWARD QUERY <expr>          ; if
+<loop>         ::= SYNC QUERY <expr>             ; while
+<recursion>    ::= INFINITE <expr>               ; recursion
+
+; Section 16: Stdlib Macros
+<macro>        ::= FETCH | EMIT | SLEEP | MSYNC | FULLPOWER
+
+; Section 17: Program Structure
+<version>      ::= "v" DIGIT "." DIGIT
+<agent-ref>    ::= "@" IDENTIFIER
+
+; Section 19: Binary Encoding (5-bit)
+; Each symbol = 5 bits, 32 slots, 30 used, 2 reserved
+
+; Section 20: Concurrency (v2.0)
+<mutex-acquire> ::= LOCK <id>
+<mutex-release> ::= UNLOCK <id>
+<atomic>       ::= ATOMIC <statement>
+<chan-send>     ::= SEND <chan> <expr>
+<chan-recv>     ::= RECV <chan> <var>
+
+; Section 22: Trajectory (session compression)
+<trajectory>   ::= <line-number> <coordinate>+
