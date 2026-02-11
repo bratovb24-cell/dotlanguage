@@ -21,48 +21,8 @@ jobs:
       with:
         python-version: ${{ matrix.python-version }}
 
-    - name: Test parse_dot with valid expressions
-      run: |
-        python3 -c "
-import parse_dot, json, sys
-tests = [
-    '◆ ~~~ ◉ → ✦ !',
-    '◈ ~ ◎ . !',
-    '◌ → ✦ ∞',
-    '◆ >> ◉ || ✦',
-    '◇ ~~ △ ← ??',
-]
-passed = failed = 0
-for t in tests:
-    r = parse_dot.parse(t)
-    if r.get('valid'):
-        print(f'PASS: {{t}}')
-        passed += 1
-    else:
-        print(f'FAIL: {{t}} -> {{r}}')
-        failed += 1
-print(f'Results: {{passed}} passed, {{failed}} failed')
-if failed:
-    sys.exit(1)
-"
+    - name: Run test suite
+      run: python3 test_all.py
 
-    - name: Test encode_dot self-test
+    - name: Run encode_dot self-test
       run: python3 encode_dot.py self-test
-
-    - name: Parse example files
-      run: |
-        python3 -c "
-import os, parse_dot, sys
-failed = 0
-for fn in sorted(os.listdir('examples')):
-    if not fn.endswith('.dot'): continue
-    path = os.path.join('examples', fn)
-    print(f'--- {{path}} ---')
-    for line in open(path):
-        line = line.strip()
-        if not line or line.startswith('#'): continue
-        r = parse_dot.parse(line)
-        status = 'PASS' if r.get('valid') else 'WARN'
-        print(f'  {{status}}: {{line}}')
-print('Example parsing complete')
-"
